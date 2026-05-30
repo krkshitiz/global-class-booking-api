@@ -1,0 +1,68 @@
+spring:
+  application:
+    name: class-offering-booking
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/class_booking_db
+    username: postgres
+    password: Kshitiz@123
+    driver-class-name: org.postgresql.Driver
+
+  # THIS IS THE BLOCK THAT FORCES data.sql TO RUN
+  sql:
+    init:
+      mode: always
+
+  jpa:
+    defer-datasource-initialization: true
+    hibernate:
+      ddl-auto: create-drop  # Change to 'validate' or 'update' in production
+    properties:
+      hibernate.dialect: org.hibernate.dialect.PostgreSQLDialect
+      hibernate.format_sql: true
+      hibernate.use_sql_comments: true
+      hibernate.globally_quoted_identifiers: true
+      # Timestamp handling - store in UTC
+      hibernate.jdbc.time_zone: UTC
+    show-sql: false
+    open-in-view: false
+
+  timezone: UTC
+
+server:
+  port: 8080
+  servlet:
+    context-path: /api
+
+# Logging
+logging:
+  level:
+    root: INFO
+    com.undoschool: DEBUG
+    org.springframework.web: DEBUG
+    org.hibernate.SQL: DEBUG
+    org.hibernate.type.descriptor.sql.BasicBinder: TRACE
+
+# Springdoc OpenAPI / Swagger Configuration
+springdoc:
+  openapi:
+    title: Class Offering Booking System API
+    description: Global Class Offering Booking Backend Service
+    version: 1.0.0
+  swagger-ui:
+    path: /swagger-ui.html
+    enabled: true
+    operations-sorter: method
+    tags-sorter: alpha
+  api-docs:
+    path: /v3/api-docs
+
+# Management endpoints (optional)
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: when-authorized
