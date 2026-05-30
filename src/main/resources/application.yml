@@ -5,7 +5,7 @@ spring:
   datasource:
     url: jdbc:postgresql://localhost:5432/class_booking_db
     username: postgres
-    password: Kshitiz@123
+    password: ${DB_PASSWORD:enter_your_password_here}
     driver-class-name: org.postgresql.Driver
 
   # THIS IS THE BLOCK THAT FORCES data.sql TO RUN
